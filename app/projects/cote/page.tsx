@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Côté Gold Project, Ontario: Praetorian's Role" },
+export const metadata: Metadata = pageMetadata({
+  title: "Côté Gold Project, Ontario: Praetorian's Role",
+  absoluteTitle: true,
   description: "Praetorian's role at the 495,000 oz/year Côté Gold mine in Sudbury District, Ontario: project management, construction advisory, turnover and commissioning.",
-  alternates: { canonical: "/projects/cote" },
-};
+  path: "/projects/cote",
+});
 
 export default function ProjectPage() {
   return (

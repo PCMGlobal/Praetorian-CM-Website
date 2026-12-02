@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import MapSection from "@/app/components/MapSection";
@@ -6,10 +7,11 @@ import { type Pin } from "@/app/components/WorldMap";
 import projectPins from "@/data/project-pins.json";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Mining Projects",
   description: "Mining construction projects across Canada, USA, Mexico, Peru, Guatemala and Armenia. Open pit, underground, heap leach and industrial construction.",
-};
+  path: "/projects",
+});
 
 export const revalidate = 60;
 

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "SO2Clean Production Facility, Ontario",
   description: "100 TPD liquid sulphur dioxide plant in Northern Ontario. Praetorian led project management, construction management and contract administration.",
-  alternates: { canonical: "/projects/so2clean" },
-};
+  path: "/projects/so2clean",
+});
 
 export default function ProjectPage() {
   return (

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kiena Paste Plant, Quebec",
   description: "Tailings and paste backfill system at Kiena Mine, Quebec. Praetorian represented Wesdome with on-site construction management and contract administration.",
-  alternates: { canonical: "/projects/kiena" },
-};
+  path: "/projects/kiena",
+});
 
 export default function ProjectPage() {
   return (

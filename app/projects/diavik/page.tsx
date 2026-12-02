@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Diavik Underground Project, NWT: Praetorian's Role" },
+export const metadata: Metadata = pageMetadata({
+  title: "Diavik Underground Project, NWT: Praetorian's Role",
+  absoluteTitle: true,
   description: "Open pit to underground transition at the Diavik diamond mine, NWT: survey data control, earthworks quantities and site mapping in arctic conditions.",
-  alternates: { canonical: "/projects/diavik" },
-};
+  path: "/projects/diavik",
+});
 
 export default function ProjectPage() {
   return (

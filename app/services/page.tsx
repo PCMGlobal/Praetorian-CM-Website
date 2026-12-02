@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 import { AccordionItem } from "./AccordionItem";
 import { SERVICE_PAGES, servicePath } from "@/lib/service-pages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Owner's Team Services for Mining Construction",
   description: "Embedded owner's team support, project controls, HSSE leadership, and cost intelligence. Four integrated service families for the global mining sector.",
-};
+  path: "/services",
+});
 
 export const revalidate = 60;
 

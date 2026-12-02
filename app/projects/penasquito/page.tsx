@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Peñasquito Mine CLR Project, Mexico",
   description: "Brownfield tailings expansion at Peñasquito, Mexico. Praetorian provided owner's team project management, construction management and cost control.",
-  alternates: { canonical: "/projects/penasquito" },
-};
+  path: "/projects/penasquito",
+});
 
 export default function ProjectPage() {
   return (

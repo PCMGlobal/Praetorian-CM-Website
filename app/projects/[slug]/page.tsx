@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { client } from "@/lib/sanity";
+import { DEFAULT_DESCRIPTION, pageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -262,13 +263,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!data) {
     return { title: "Project", robots: { index: false } };
   }
-  return {
-    title: data.title,
-    alternates: { canonical: `/projects/${slug}` },
-    description: data.excerpt && data.excerpt.length > 155
-      ? `${data.excerpt.slice(0, 152).replace(/\s+\S*$/, "")}...`
-      : data.excerpt,
-  };
+  const description = data.excerpt && data.excerpt.length > 155
+    ? `${data.excerpt.slice(0, 152).replace(/\s+\S*$/, "")}...`
+    : data.excerpt;
+  return pageMetadata({ title: data.title, description: description ?? DEFAULT_DESCRIPTION, path: `/projects/${slug}` });
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {

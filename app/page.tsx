@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import MapSection from "@/app/components/MapSection";
 import { type Pin } from "@/app/components/WorldMap";
@@ -9,10 +10,12 @@ import { client } from "@/lib/sanity";
 import GlobeWatermark from "@/app/components/GlobeWatermark";
 import CountryCards from "@/app/components/CountryCards";
 
-export const metadata: Metadata = {
-  title: { absolute: "Praetorian Construction Management | Owner's Team Mining & EPCM Advisory" },
+export const metadata: Metadata = pageMetadata({
+  title: "Praetorian Construction Management | Owner's Team Mining & EPCM Advisory",
+  absoluteTitle: true,
   description: "Owner's team construction management for the global mining industry. AI-powered cost intelligence, 20+ years of experience, operating across 6 countries.",
-};
+  path: "/",
+});
 
 export const revalidate = 60;
 

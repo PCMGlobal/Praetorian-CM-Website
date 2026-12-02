@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import Link from "next/link";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description: "Privacy policy for praetoriancm.com. How we collect, use and protect your information.",
-};
+  path: "/privacy",
+});
 
 export const revalidate = 60;
 

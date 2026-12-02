@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import ContactForm from "@/app/components/ContactForm";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: "Speak with Praetorian's team about your mining construction project. Owner's team specialists based in Edmonton, Alberta, operating globally.",
-};
+  path: "/contact",
+});
 
 export const revalidate = 60;
 

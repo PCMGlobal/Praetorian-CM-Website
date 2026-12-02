@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers",
   description: "Build the world's most complex projects from the owner's side. Career opportunities in mining project management.",
-};
+  path: "/careers",
+  // Hidden from navigation until approved; keep out of search results too.
+  noindex: true,
+});
 
 export const revalidate = 60;
 

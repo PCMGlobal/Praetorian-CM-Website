@@ -5,7 +5,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import Reveal from "@/app/components/Reveal";
 import Analytics from "@/app/components/Analytics";
-import { SITE_URL, SITE_NAME, organizationJsonLd } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import "./globals.css";
 const sora = Sora({
   subsets: ["latin"],
@@ -19,8 +19,6 @@ const workSans = Work_Sans({
   variable: "--font-work-sans",
   display: "swap",
 });
-const DEFAULT_DESCRIPTION =
-  "Owner's team construction management for the global mining sector, with AI-powered cost intelligence built in.";
 export const metadata: Metadata = {
   title: {
     default: SITE_NAME,
@@ -39,14 +37,7 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     url: "./",
     siteName: SITE_NAME,
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME,
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: "en_CA",
     type: "website",
   },
