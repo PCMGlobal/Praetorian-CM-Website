@@ -8,8 +8,6 @@ export const metadata: Metadata = pageMetadata({
   absoluteTitle: true,
   description: "Praetorian IQ is our proprietary cost intelligence platform built on Microsoft Azure and Claude AI, embedded in every client engagement.",
   path: "/praetorian-iq",
-  // Hidden from navigation until approved; keep out of search results too.
-  noindex: true,
 });
 
 export const revalidate = 60;
