@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CTABanner from "@/app/components/CTABanner";
 import { client } from "@/lib/sanity";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 import { SERVICE_PAGES, getServicePage, servicePath } from "@/lib/service-pages";
 import { PROJECT_FACTS } from "@/lib/project-facts";
 
@@ -20,12 +20,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const page = getServicePage(params.slug);
   if (!page) return {};
-  return {
-    title: page.title,
-    description: page.metaDescription,
-    alternates: { canonical: servicePath(page.slug) },
-    openGraph: { title: page.title, description: page.metaDescription, url: servicePath(page.slug) },
-  };
+  return pageMetadata({ title: page.title, description: page.metaDescription, path: servicePath(page.slug) });
 }
 
 async function getColumn(key: string): Promise<Column | null> {

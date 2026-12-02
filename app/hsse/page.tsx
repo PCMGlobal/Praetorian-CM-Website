@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "HSSE Leadership",
   description: "Zero harm is the only acceptable outcome. Praetorian embeds HSSE leadership directly into the owner's team from mobilisation through handover.",
-};
+  path: "/hsse",
+});
 
 export const revalidate = 60;
 

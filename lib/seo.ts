@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // Single source of truth for site-wide SEO values.
 // NAP (name, address, phone) here must match the website footer, Google Business Profile
 // and every directory listing exactly.
@@ -5,6 +7,48 @@
 export const SITE_URL = "https://www.praetoriancm.com";
 export const SITE_NAME = "Praetorian Construction Management";
 export const LEGAL_NAME = "Praetorian Construction Management Ltd.";
+export const DEFAULT_DESCRIPTION =
+  "Owner's team construction management for the global mining sector, with AI-powered cost intelligence built in.";
+export const DEFAULT_OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: SITE_NAME };
+
+type PageMetadataInput = {
+  /** Page title. Gets " | Praetorian Construction Management" added unless absoluteTitle is true. */
+  title: string;
+  absoluteTitle?: boolean;
+  description: string;
+  /** Path of the page, for example "/about". Used for the canonical URL and the social share URL. */
+  path: string;
+  /** Keep the page out of search results (it stays reachable by direct link). */
+  noindex?: boolean;
+};
+
+// Next.js does not merge Open Graph or Twitter tags from the root layout into a page: a page that
+// sets only a title and description shares the home page's social preview. Build every page's
+// metadata here so its LinkedIn, X and Facebook preview shows its own title and description.
+export function pageMetadata({ title, absoluteTitle, description, path, noindex }: PageMetadataInput): Metadata {
+  const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      type: "website",
+      url: path,
+      siteName: SITE_NAME,
+      locale: "en_CA",
+      title: socialTitle,
+      description,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  };
+}
 
 export const organizationJsonLd = {
   "@context": "https://schema.org",

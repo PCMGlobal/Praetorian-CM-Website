@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Amulsar Gold Project, Armenia: Praetorian's Role" },
+export const metadata: Metadata = pageMetadata({
+  title: "Amulsar Gold Project, Armenia: Praetorian's Role",
+  absoluteTitle: true,
   description: "How Praetorian supported the 225,000 oz/year Amulsar gold mine in Armenia: feasibility review, financing support, project and construction management.",
-  alternates: { canonical: "/projects/amulsar" },
-};
+  path: "/projects/amulsar",
+});
 
 export default function ProjectPage() {
   return (

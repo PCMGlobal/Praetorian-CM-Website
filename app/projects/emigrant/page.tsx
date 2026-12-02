@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Emigrant Mine, Nevada",
   description: "Greenfield gold mine near Carlin, Nevada. Praetorian led owner's team project management, feasibility support, constructability planning and cost control.",
-  alternates: { canonical: "/projects/emigrant" },
-};
+  path: "/projects/emigrant",
+});
 
 export default function ProjectPage() {
   return (

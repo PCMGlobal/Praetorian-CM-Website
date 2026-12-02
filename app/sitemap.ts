@@ -16,8 +16,8 @@ const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/projects", priority: 0.8 },
   { path: "/hsse", priority: 0.7 },
   { path: "/praetorian-iq", priority: 0.7 },
+  // /careers is hidden from navigation and set to noindex until approved.
   { path: "/news", priority: 0.7 },
-  { path: "/careers", priority: 0.5 },
   { path: "/contact", priority: 0.6 },
   { path: "/privacy", priority: 0.2 },
 ];

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
-  title: { absolute: "Praetorian IQ | Proprietary Cost Intelligence Platform" },
+export const metadata: Metadata = pageMetadata({
+  title: "Praetorian IQ | Proprietary Cost Intelligence Platform",
+  absoluteTitle: true,
   description: "Praetorian IQ is our proprietary cost intelligence platform built on Microsoft Azure and Claude AI, embedded in every client engagement.",
-};
+  path: "/praetorian-iq",
+});
 
 export const revalidate = 60;
 

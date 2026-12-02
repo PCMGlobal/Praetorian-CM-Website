@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CTABanner from "@/app/components/CTABanner";
 import Link from "next/link";
 import { client } from "@/lib/sanity";
 
-export const metadata: Metadata = {
-  title: { absolute: "About Praetorian Construction Management | Owner's Team Experts" },
+export const metadata: Metadata = pageMetadata({
+  title: "About Praetorian Construction Management | Owner's Team Experts",
+  absoluteTitle: true,
   description: "Praetorian Construction Management brings 20+ years of owner's team expertise across mining, energy, and industrial construction worldwide.",
-};
+  path: "/about",
+});
 
 export const revalidate = 60;
 

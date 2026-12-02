@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import CTABanner from "@/app/components/CTABanner";
 import { ProjectHeroImage, ProjectFactLine, ProjectRelatedServices } from "@/app/components/ProjectSeo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Conga Mine, Peru",
   description: "Open pit copper/gold mine in the Peruvian Andes. Praetorian managed survey data, CADD modelling, as-builts and quantity control on 6,000 ha of earthworks.",
-  alternates: { canonical: "/projects/conga" },
-};
+  path: "/projects/conga",
+});
 
 export default function ProjectPage() {
   return (
