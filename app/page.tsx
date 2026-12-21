@@ -63,7 +63,7 @@ const DEFAULT_HOME: HomePageData = {
     { number: "01", title: "Owner's Team Support", description: "Study development, execution readiness, and H&S oversight, embedded directly in your team." },
     { number: "02", title: "Project Services", description: "Procurement, cost control, scheduling, document management and risk, integrated from Day 1." },
     { number: "03", title: "Construction Execution", description: "On-the-ground construction management across civil, structural, mechanical, electrical and commissioning." },
-    { number: "04", title: "Operational Consulting", description: "Leadership alignment, asset optimisation, and process safety for long-term operational performance." },
+    { number: "04", title: "Operational Consulting", description: "Leadership alignment, asset optimization, and process safety for long-term operational performance." },
   ],
   whatWeDo: {
     eyebrow: "What we do",
@@ -79,7 +79,7 @@ const DEFAULT_HOME: HomePageData = {
     ],
   },
   onTheGround: [
-    { eyebrow: "On the ground", heading: "Mining operations, run by people who've stood on the pit floor", body: "Open pit, underground, heap leach, Praetorian's owner's teams have overseen fleet, crusher and haul-road programmes across every major mining geography." },
+    { eyebrow: "On the ground", heading: "Mining operations, run by people who've stood on the pit floor", body: "Open pit, underground, heap leach, Praetorian's owner's teams have overseen fleet, crusher and haul-road programs across every major mining geography." },
     { eyebrow: "From Earthworks to Commissioning", heading: "Full-scope construction management, delivered on time and on budget", body: "Constructability review through commissioning, Praetorian's project controls keep complex builds on cost and on schedule." },
     { eyebrow: "Health, Safety, Social, and Environment", heading: "Owner's team culture sets the site culture", body: "HSSE oversight isn't a checkbox, it's embedded leadership, from toolbox talk to turnover." },
     { eyebrow: "Project Controls", heading: "Cost and schedule visibility from day one", body: "Earned value tracking, progress measurement, and change management integrated from study through commissioning, so nothing surprises you at close-out." },
