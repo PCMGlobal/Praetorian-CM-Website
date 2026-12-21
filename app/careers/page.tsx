@@ -81,8 +81,8 @@ const DEFAULT_CAREERS: CareersPageData = {
     heading: "Our people are our delivery capability.",
     paragraphs: [
       "Our core training and development programs support the principle of mentoring through developmental delegation. This ensures a system of successor preparation and cross support of responsibilities for each position on a project team.",
-      "Team leaders are challenged to position their teams to optimise skills and abilities while setting individual growth goals for each project member. Our teams consist of Engineers, Technologists, and Tradespersons, providing a balanced approach to managing projects and the contractors who deliver them.",
-      "Recognising the value of the balance between profession and family, Praetorian has a high focus on quality of life promoted through optimised project shift schedules, team development retreats, sporting activities, and milestone celebrations where family participation is encouraged.",
+      "Team leaders are challenged to position their teams to optimize skills and abilities while setting individual growth goals for each project member. Our teams consist of Engineers, Technologists, and Tradespersons, providing a balanced approach to managing projects and the contractors who deliver them.",
+      "Recognizing the value of the balance between profession and family, Praetorian has a high focus on quality of life promoted through optimized project shift schedules, team development retreats, sporting activities, and milestone celebrations where family participation is encouraged.",
     ],
     benefits: [
       { title: "Global project exposure", description: "Operations in Canada, the USA, South America, Central America, and Eurasia. Our people work on projects that few firms in the world have access to." },

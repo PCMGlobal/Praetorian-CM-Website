@@ -163,7 +163,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="company" style={labelStyle}>Company</label>
-        <input id="company" type="text" placeholder="Your organisation" value={form.company} onChange={set("company")} disabled={busy} style={fieldStyle} />
+        <input id="company" type="text" placeholder="Your organization" value={form.company} onChange={set("company")} disabled={busy} style={fieldStyle} />
       </div>
 
       <div>
