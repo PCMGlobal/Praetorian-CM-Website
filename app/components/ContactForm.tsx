@@ -86,6 +86,9 @@ export default function ContactForm() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      // Counted as a conversion in GA4. No personal details are sent, only the project stage.
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      w.gtag?.("event", "generate_lead", { form_name: "contact", project_stage: form.stage || "not given" });
       setStatus("sent");
     } catch (err) {
       setStatus("error");

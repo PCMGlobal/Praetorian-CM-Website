@@ -18,6 +18,13 @@ export default function Analytics() {
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
+          // Phone and email link clicks, counted as conversions in GA4 (phone_click, email_click).
+          document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+            if (!a) return;
+            var tel = a.getAttribute('href').indexOf('tel:') === 0;
+            gtag('event', tel ? 'phone_click' : 'email_click', { link_location: location.pathname });
+          }, true);
         `}
       </Script>
     </>

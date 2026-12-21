@@ -190,7 +190,15 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         {article.body && (
           <PortableText value={article.body} components={ptComponents} />
         )}
-        <div style={{ marginTop: "52px", paddingTop: "36px", borderTop: "1px solid #e4e6e7" }}>
+        <aside style={{ marginTop: "52px", padding: "28px 30px", background: "#F5F3EF", borderLeft: "4px solid #B06533" }}>
+          <h2 style={{ fontFamily: "var(--font-sora), sans-serif", fontWeight: "700", fontSize: "20px", color: "#003E52", margin: "0 0 8px" }}>Planning a mining project?</h2>
+          <p style={{ fontSize: "16px", lineHeight: "1.6", color: "#3E4E55", margin: "0 0 18px" }}>Talk to a project director about an independent review, an owner&apos;s team or commissioning support.</p>
+          <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#003E52", color: "#fff", textDecoration: "none", minHeight: "44px", padding: "0 22px", fontFamily: "var(--font-sora), sans-serif", fontWeight: "600", fontSize: "14px" }}>
+            Talk to a Project Director
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </Link>
+        </aside>
+        <div style={{ marginTop: "40px", paddingTop: "36px", borderTop: "1px solid #e4e6e7" }}>
           <Link href="/news" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#B06533", fontFamily: "var(--font-sora), sans-serif", fontWeight: "600", fontSize: "14px", textDecoration: "none" }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
             Back to News and Insights
