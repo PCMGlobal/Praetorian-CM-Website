@@ -192,9 +192,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         )}
         <aside style={{ marginTop: "52px", padding: "28px 30px", background: "#F5F3EF", borderLeft: "4px solid #B06533" }}>
           <h2 style={{ fontFamily: "var(--font-sora), sans-serif", fontWeight: "700", fontSize: "20px", color: "#003E52", margin: "0 0 8px" }}>Planning a mining project?</h2>
-          <p style={{ fontSize: "16px", lineHeight: "1.6", color: "#3E4E55", margin: "0 0 18px" }}>Talk to a project director about an independent review, an owner&apos;s team or commissioning support.</p>
+          <p style={{ fontSize: "16px", lineHeight: "1.6", color: "#3E4E55", margin: "0 0 18px" }}>Tell us where your project stands and our senior team will advise on an independent review, an owner&apos;s team or commissioning support.</p>
           <Link href="/contact" style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#003E52", color: "#fff", textDecoration: "none", minHeight: "44px", padding: "0 22px", fontFamily: "var(--font-sora), sans-serif", fontWeight: "600", fontSize: "14px" }}>
-            Talk to a Project Director
+            Discuss your project
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </Link>
         </aside>
