@@ -34,7 +34,15 @@ async function getArticle(slug: string): Promise<Article | null> {
         readTime,
         "coverImageUrl": heroImage.asset->url,
         "coverImageAlt": heroImage.alt,
-        body
+        body[]{
+          ...,
+          _type == "image" => {
+            ...,
+            "url": asset->url,
+            "width": asset->metadata.dimensions.width,
+            "height": asset->metadata.dimensions.height
+          }
+        }
       }`,
       { slug }
     );
@@ -94,6 +102,22 @@ function formatDate(dateStr: string): string {
 }
 
 const ptComponents = {
+  types: {
+    image: ({ value }: { value: { url?: string; alt?: string; width?: number; height?: number } }) =>
+      value?.url ? (
+        <figure style={{ margin: "32px 0" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${value.url}?w=1600&auto=format`}
+            alt={value.alt || ""}
+            width={value.width}
+            height={value.height}
+            loading="lazy"
+            style={{ display: "block", width: "100%", height: "auto", border: "1px solid #e4e6e7" }}
+          />
+        </figure>
+      ) : null,
+  },
   block: {
     normal: ({ children }: { children?: React.ReactNode }) => (
       <p style={{ fontSize: "17px", lineHeight: "1.75", color: "#3a3f42", margin: "0 0 22px" }}>{children}</p>
