@@ -93,11 +93,39 @@ function formatDate(dateStr: string): string {
   return d.toLocaleDateString("en-CA", { day: "numeric", month: "long", year: "numeric" });
 }
 
+type PTBlock = {
+  children?: { _type?: string; text?: string; marks?: string[] }[];
+  markDefs?: { _key: string; _type: string; href?: string }[];
+};
+
+function ctaFromBlock(value?: PTBlock): { href: string; text: string } | null {
+  const kids = value?.children ?? [];
+  if (kids.length !== 1) return null;
+  const span = kids[0];
+  const text = (span.text ?? "").trim();
+  if (!text) return null;
+  const link = (value?.markDefs ?? []).find((d) => d._type === "link" && span.marks?.includes(d._key));
+  if (!link?.href) return null;
+  return { href: link.href, text };
+}
+
 const ptComponents = {
   block: {
-    normal: ({ children }: { children?: React.ReactNode }) => (
-      <p style={{ fontSize: "17px", lineHeight: "1.75", color: "#3a3f42", margin: "0 0 22px" }}>{children}</p>
-    ),
+    normal: ({ children, value }: { children?: React.ReactNode; value?: PTBlock }) => {
+      // A paragraph that holds nothing but one link renders as a call-to-action button.
+      const btn = ctaFromBlock(value);
+      if (btn) {
+        return (
+          <p style={{ margin: "8px 0 30px" }}>
+            <Link href={btn.href} style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#B06533", color: "#fff", textDecoration: "none", minHeight: "48px", padding: "0 26px", fontFamily: "var(--font-sora), sans-serif", fontWeight: "600", fontSize: "15px" }}>
+              {btn.text}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </Link>
+          </p>
+        );
+      }
+      return <p style={{ fontSize: "17px", lineHeight: "1.75", color: "#3a3f42", margin: "0 0 22px" }}>{children}</p>;
+    },
     h2: ({ children }: { children?: React.ReactNode }) => (
       <h2 style={{ fontFamily: "var(--font-sora), sans-serif", fontWeight: "700", fontSize: "26px", color: "#003E52", margin: "42px 0 16px", lineHeight: "1.25" }}>{children}</h2>
     ),
