@@ -14,6 +14,7 @@ type Article = {
   publishedAt: string;
   readTime: number;
   coverImageUrl: string | null;
+  coverIsBanner?: boolean;
 };
 
 function formatDate(dateStr: string): string {
@@ -66,7 +67,7 @@ export default function ArticleGrid({
           >
             <div style={{ position: "relative", height: "210px", overflow: "hidden" }}>
               {article.coverImageUrl ? (
-                <div style={{ position: "absolute", inset: "0", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: `url(${article.coverImageUrl})` }} />
+                <div style={{ position: "absolute", inset: "0", backgroundColor: article.coverIsBanner ? "#003E52" : undefined, backgroundSize: article.coverIsBanner ? "contain" : "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundImage: `url(${article.coverImageUrl})` }} />
               ) : (
                 <div style={{ position: "absolute", inset: "0", background: "#003E52" }} />
               )}
