@@ -117,22 +117,31 @@ function ctaFromBlock(value?: PTBlock): { href: string; text: string } | null {
   return { href: link.href, text };
 }
 
+type PTImage = { _key?: string; url?: string; alt?: string; width?: number; height?: number };
+
+function ArticleImage({ value, href, label }: { value: PTImage; href?: string; label?: string }) {
+  if (!value?.url) return null;
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${value.url}?w=1600&auto=format`}
+      alt={value.alt || ""}
+      width={value.width}
+      height={value.height}
+      loading="lazy"
+      style={{ display: "block", width: "100%", height: "auto", border: "1px solid #e4e6e7" }}
+    />
+  );
+  return (
+    <figure style={{ margin: "32px 0" }}>
+      {href ? <Link href={href} aria-label={label} style={{ display: "block" }}>{img}</Link> : img}
+    </figure>
+  );
+}
+
 const ptComponents = {
   types: {
-    image: ({ value }: { value: { url?: string; alt?: string; width?: number; height?: number } }) =>
-      value?.url ? (
-        <figure style={{ margin: "32px 0" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${value.url}?w=1600&auto=format`}
-            alt={value.alt || ""}
-            width={value.width}
-            height={value.height}
-            loading="lazy"
-            style={{ display: "block", width: "100%", height: "auto", border: "1px solid #e4e6e7" }}
-          />
-        </figure>
-      ) : null,
+    image: ({ value }: { value: PTImage }) => <ArticleImage value={value} />,
   },
   block: {
     normal: ({ children, value }: { children?: React.ReactNode; value?: PTBlock }) => {
@@ -185,6 +194,23 @@ const ptComponents = {
     ),
   },
 };
+
+// An image that opens the article (for example an event banner) links to the
+// article's call-to-action button, so a "Book a Meeting" on the banner works.
+function articleComponents(body?: (PTBlock & PTImage & { _type?: string })[]) {
+  const first = body?.[0];
+  const openingKey = first?._type === "image" ? first._key : undefined;
+  const cta = body?.map((b) => (b._type === "block" ? ctaFromBlock(b) : null)).find((c) => c);
+  if (!openingKey || !cta) return ptComponents;
+  return {
+    ...ptComponents,
+    types: {
+      image: ({ value }: { value: PTImage }) => (
+        value?._key === openingKey ? <ArticleImage value={value} href={cta.href} label={cta.text} /> : <ArticleImage value={value} />
+      ),
+    },
+  };
+}
 
 export default async function ArticlePage({ params }: { params: { slug: string } }) {
   const article = await getArticle(params.slug);
@@ -240,7 +266,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <p style={{ fontSize: "19px", lineHeight: "1.65", color: "#003E52", fontWeight: "500", margin: "0 0 36px", borderBottom: "1px solid #e4e6e7", paddingBottom: "36px" }}>{article.excerpt}</p>
         )}
         {article.body && (
-          <PortableText value={article.body} components={ptComponents} />
+          <PortableText value={article.body} components={articleComponents(article.body)} />
         )}
         <aside style={{ marginTop: "52px", padding: "28px 30px", background: "#F5F3EF", borderLeft: "4px solid #B06533" }}>
           <h2 style={{ fontFamily: "var(--font-sora), sans-serif", fontWeight: "700", fontSize: "20px", color: "#003E52", margin: "0 0 8px" }}>Planning a mining project?</h2>
