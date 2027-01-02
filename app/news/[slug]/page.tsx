@@ -119,8 +119,21 @@ function ctaFromBlock(value?: PTBlock): { href: string; text: string } | null {
 
 type PTImage = { _key?: string; url?: string; alt?: string; width?: number; height?: number };
 
+// Where the painted call-to-action button sits on a banner, as percentages of the
+// image. The button area gets a hover and focus effect so it behaves like a button.
+const BANNER_HOTSPOTS: Record<string, { left: number; top: number; width: number; height: number }> = {
+  // AME Roundup 2027 "Praetorian is attending" banner (1080 x 647): "Book a Meeting"
+  "8e0459be0af8123e2c93dfd5f036224f434655e3": { left: 76.37, top: 89.03, width: 19.18, height: 7.42 },
+};
+
+function hotspotFor(url?: string) {
+  const id = url?.match(/\/([a-f0-9]{40})-/)?.[1];
+  return id ? BANNER_HOTSPOTS[id] : undefined;
+}
+
 function ArticleImage({ value, href, label }: { value: PTImage; href?: string; label?: string }) {
   if (!value?.url) return null;
+  const hotspot = hotspotFor(value.url);
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -134,7 +147,18 @@ function ArticleImage({ value, href, label }: { value: PTImage; href?: string; l
   );
   return (
     <figure style={{ margin: "32px 0" }}>
-      {href ? <Link href={href} aria-label={label} style={{ display: "block" }}>{img}</Link> : img}
+      {href ? (
+        <Link href={href} aria-label={label} style={{ display: "block", position: "relative" }}>
+          {img}
+          {hotspot && (
+            <span
+              className="banner-hotspot"
+              aria-hidden="true"
+              style={{ left: `${hotspot.left}%`, top: `${hotspot.top}%`, width: `${hotspot.width}%`, height: `${hotspot.height}%` }}
+            />
+          )}
+        </Link>
+      ) : img}
     </figure>
   );
 }

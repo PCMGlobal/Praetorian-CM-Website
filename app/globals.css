@@ -89,3 +89,9 @@ a:hover { color: #8f5228; }
 @media (max-width: 640px) {
   [style*='text-align: justify'] { text-align: left !important; }
 }
+
+/* Clickable painted button on an article banner */
+.banner-hotspot { position: absolute; display: block; border-radius: 2px; transition: box-shadow .15s ease, background-color .15s ease; }
+.banner-hotspot:hover { background-color: rgba(255, 255, 255, .14); box-shadow: 0 0 0 2px #fff; }
+.banner-hotspot:active { background-color: rgba(0, 0, 0, .12); }
+a:focus-visible > .banner-hotspot { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #003E52; }
