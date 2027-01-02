@@ -27,6 +27,7 @@ type HomeArticle = {
   publishedAt: string;
   readTime: number;
   coverImageUrl: string | null;
+  coverIsBanner?: boolean;
 };
 
 type TitleDescription = { _key?: string; title: string; description?: string };
@@ -133,7 +134,8 @@ async function getLatestArticles() {
     return await client.fetch(
       `*[_type == "article" && defined(slug.current)] | order(publishedAt desc) [0...3] {
         _id, title, slug, category, publishedAt, readTime,
-        "coverImageUrl": heroImage.asset->url
+        "coverImageUrl": coalesce(select(body[0]._type == "image" => body[0].asset->url), heroImage.asset->url),
+        "coverIsBanner": body[0]._type == "image"
       }`
     );
   } catch {
@@ -354,7 +356,7 @@ export default async function HomePage() {
                   >
                     <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
                       {article.coverImageUrl ? (
-                        <div style={{ position: 'absolute', inset: '0', backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundImage: 'url(' + article.coverImageUrl + ')' }} />
+                        <div style={{ position: 'absolute', inset: '0', backgroundColor: article.coverIsBanner ? '#003E52' : undefined, backgroundSize: article.coverIsBanner ? 'contain' : 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat', backgroundImage: 'url(' + article.coverImageUrl + ')' }} />
                       ) : (
                         <div style={{ position: 'absolute', inset: '0', background: '#003E52' }} />
                       )}

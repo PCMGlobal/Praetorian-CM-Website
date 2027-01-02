@@ -22,6 +22,7 @@ type Article = {
   publishedAt: string;
   readTime: number;
   coverImageUrl: string | null;
+  coverIsBanner?: boolean;
 };
 
 type NewsPageData = {
@@ -43,7 +44,8 @@ async function getInitialArticles(): Promise<Article[]> {
     return await client.fetch(
       `*[_type == "article" && defined(slug.current)] | order(publishedAt desc) [0...4] {
         _id, title, slug, category, excerpt, publishedAt, readTime,
-        "coverImageUrl": heroImage.asset->url
+        "coverImageUrl": coalesce(select(body[0]._type == "image" => body[0].asset->url), heroImage.asset->url),
+        "coverIsBanner": body[0]._type == "image"
       }`
     );
   } catch {
