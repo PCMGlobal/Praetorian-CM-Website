@@ -117,22 +117,55 @@ function ctaFromBlock(value?: PTBlock): { href: string; text: string } | null {
   return { href: link.href, text };
 }
 
+type PTImage = { _key?: string; url?: string; alt?: string; width?: number; height?: number };
+
+// Where the painted call-to-action button sits on a banner, as percentages of the
+// image. The button area gets a hover and focus effect so it behaves like a button.
+const BANNER_HOTSPOTS: Record<string, { left: number; top: number; width: number; height: number }> = {
+  // AME Roundup 2027 "Praetorian is attending" banner (1080 x 647): "Book a Meeting"
+  "8e0459be0af8123e2c93dfd5f036224f434655e3": { left: 76.37, top: 89.03, width: 19.18, height: 7.42 },
+};
+
+function hotspotFor(url?: string) {
+  const id = url?.match(/\/([a-f0-9]{40})-/)?.[1];
+  return id ? BANNER_HOTSPOTS[id] : undefined;
+}
+
+function ArticleImage({ value, href, label }: { value: PTImage; href?: string; label?: string }) {
+  if (!value?.url) return null;
+  const hotspot = hotspotFor(value.url);
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`${value.url}?w=1600&auto=format`}
+      alt={value.alt || ""}
+      width={value.width}
+      height={value.height}
+      loading="lazy"
+      style={{ display: "block", width: "100%", height: "auto", border: "1px solid #e4e6e7" }}
+    />
+  );
+  return (
+    <figure style={{ margin: "32px 0" }}>
+      {href ? (
+        <Link href={href} aria-label={label} style={{ display: "block", position: "relative" }}>
+          {img}
+          {hotspot && (
+            <span
+              className="banner-hotspot"
+              aria-hidden="true"
+              style={{ left: `${hotspot.left}%`, top: `${hotspot.top}%`, width: `${hotspot.width}%`, height: `${hotspot.height}%` }}
+            />
+          )}
+        </Link>
+      ) : img}
+    </figure>
+  );
+}
+
 const ptComponents = {
   types: {
-    image: ({ value }: { value: { url?: string; alt?: string; width?: number; height?: number } }) =>
-      value?.url ? (
-        <figure style={{ margin: "32px 0" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`${value.url}?w=1600&auto=format`}
-            alt={value.alt || ""}
-            width={value.width}
-            height={value.height}
-            loading="lazy"
-            style={{ display: "block", width: "100%", height: "auto", border: "1px solid #e4e6e7" }}
-          />
-        </figure>
-      ) : null,
+    image: ({ value }: { value: PTImage }) => <ArticleImage value={value} />,
   },
   block: {
     normal: ({ children, value }: { children?: React.ReactNode; value?: PTBlock }) => {
@@ -185,6 +218,23 @@ const ptComponents = {
     ),
   },
 };
+
+// An image that opens the article (for example an event banner) links to the
+// article's call-to-action button, so a "Book a Meeting" on the banner works.
+function articleComponents(body?: (PTBlock & PTImage & { _type?: string })[]) {
+  const first = body?.[0];
+  const openingKey = first?._type === "image" ? first._key : undefined;
+  const cta = body?.map((b) => (b._type === "block" ? ctaFromBlock(b) : null)).find((c) => c);
+  if (!openingKey || !cta) return ptComponents;
+  return {
+    ...ptComponents,
+    types: {
+      image: ({ value }: { value: PTImage }) => (
+        value?._key === openingKey ? <ArticleImage value={value} href={cta.href} label={cta.text} /> : <ArticleImage value={value} />
+      ),
+    },
+  };
+}
 
 export default async function ArticlePage({ params }: { params: { slug: string } }) {
   const article = await getArticle(params.slug);
@@ -240,7 +290,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <p style={{ fontSize: "19px", lineHeight: "1.65", color: "#003E52", fontWeight: "500", margin: "0 0 36px", borderBottom: "1px solid #e4e6e7", paddingBottom: "36px" }}>{article.excerpt}</p>
         )}
         {article.body && (
-          <PortableText value={article.body} components={ptComponents} />
+          <PortableText value={article.body} components={articleComponents(article.body)} />
         )}
         <aside style={{ marginTop: "52px", padding: "28px 30px", background: "#F5F3EF", borderLeft: "4px solid #B06533" }}>
           <h2 style={{ fontFamily: "var(--font-sora), sans-serif", fontWeight: "700", fontSize: "20px", color: "#003E52", margin: "0 0 8px" }}>Planning a mining project?</h2>
